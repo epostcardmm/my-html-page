@@ -1,153 +1,987 @@
 <!DOCTYPE html>
-<html lang="my">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ex Lover</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday My dearest near mhr Roshani</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Audio Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: linear-gradient(135deg, #ffeef8, #d6eaff); overflow: hidden; }
-        .bg-heart { position: absolute; color: rgba(255, 105, 180, 0.2); font-size: 20px; animation: floatUp 6s linear infinite; bottom: -20px; z-index: 0; pointer-events: none; }
-        @keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; } }
-        .card-container { position: relative; width: 400px; background: rgba(255, 255, 255, 0.9); border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 30px; text-align: center; z-index: 10; }
-        .progress-container { width: 100%; background-color: #eee; border-radius: 10px; margin: 15px 0; overflow: hidden; }
-        .progress-bar { width: 20%; height: 8px; background: linear-gradient(90deg, #ff758c, #ff7eb3); transition: width 0.4s; }
-        .gif-container { width: 150px; height: 150px; margin: 20px auto; }
-        .gif-container img { width: 100%; height: 100%; border-radius: 15px; object-fit: cover; }
-        .btn-group { position: relative; height: 120px; display: flex; justify-content: center; align-items: center; gap: 15px; }
-        button { padding: 10px 25px; font-weight: bold; border: none; border-radius: 50px; cursor: pointer; transition: 0.3s; }
-        .primary-btn { background: #6c5ce7; color: white; }
-        .secondary-btn { background: #f1f2f6; color: #555; }
-        .fullscreen-active { position: fixed !important; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 9999; border-radius: 0; font-size: 30px; }
-        .result-item { font-size: 14px; margin: 10px 0; border-bottom: 1px dashed #ccc; padding-bottom: 5px; text-align: left; }
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-gradient: radial-gradient(circle at center, #2e081d 0%, #15020c 60%, #080005 100%);
+            --primary-pink: #ff4b8b;
+            --secondary-pink: #ff8dae;
+            --accent-gold: #ffd700;
+            --deep-burgundy: #4a001f;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --font-heading: 'Cinzel', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: var(--bg-gradient);
+            font-family: var(--font-body);
+            color: #ffffff;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: none;
+        }
+
+        /* ==========================================
+           CANVAS & BACKGROUND GLOWS
+           ========================================== */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.4;
+            animation: floatGlow 12s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 350px;
+            height: 350px;
+            background: var(--primary-pink);
+            top: -50px;
+            left: -50px;
+        }
+
+        .orb-2 {
+            width: 450px;
+            height: 450px;
+            background: var(--deep-burgundy);
+            bottom: -100px;
+            right: -100px;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, 40px) scale(1.2); }
+        }
+
+        /* ==========================================
+           AUDIO TOGGLE
+           ========================================== */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            color: var(--accent-gold);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            background: rgba(255, 75, 139, 0.2);
+            box-shadow: 0 0 20px rgba(255, 75, 139, 0.5);
+        }
+
+        .music-btn.playing {
+            animation: pulseAudio 2s infinite;
+            color: #ffffff;
+        }
+
+        @keyframes pulseAudio {
+            0%, 100% { box-shadow: 0 0 10px var(--primary-pink); }
+            50% { box-shadow: 0 0 25px var(--primary-pink); }
+        }
+
+        /* ==========================================
+           MAIN SCENE STRUCTURE
+           ========================================== */
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scene {
+            position: absolute;
+            width: 100%;
+            max-width: 900px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.95);
+            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), 
+                        transform 1.2s cubic-bezier(0.4, 0, 0.2, 1),
+                        visibility 1.2s;
+        }
+
+        .scene.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        /* ==========================================
+           SCENE 1: ARCHERY MECHANICS
+           ========================================== */
+        .intro-content {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--secondary-pink);
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .intro-heading {
+            font-family: var(--font-heading);
+            font-size: clamp(1.3rem, 4vw, 2.3rem);
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #fff 0%, var(--secondary-pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .interactive-stage {
+            position: relative;
+            width: 360px;
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            touch-action: none;
+        }
+
+        .bow-container {
+            position: relative;
+            width: 130px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bow-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
+        }
+
+        .arrow-element {
+            position: absolute;
+            left: 21.875%;
+            top: 50%;
+            width: 130px;
+            height: 24px;
+            transform: translateY(-50%);
+            cursor: grab;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8));
+            z-index: 10;
+            touch-action: none;
+        }
+
+        .arrow-element:active {
+            cursor: grabbing;
+        }
+
+        .heart-target {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            z-index: 5;
+            transition: transform 0.3s ease;
+        }
+
+        .heart-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 25px rgba(255, 75, 139, 0.8));
+            animation: heartbeat 1.8s ease-in-out infinite;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--primary-pink);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            opacity: 0.8;
+            animation: pulseExpand 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+            pointer-events: none;
+        }
+
+        .pulse-ring.delay {
+            animation-delay: 1.25s;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.12); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.08); }
+        }
+
+        @keyframes pulseExpand {
+            0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.9; }
+            100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
+        }
+
+        .drag-hint {
+            margin-top: 35px;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+
+        /* ==========================================
+           SCENE 2: CAKE & MESSAGE CARD
+           ========================================== */
+        .cake-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            width: 100%;
+        }
+
+        .cake-3d {
+            position: relative;
+            width: 240px;
+            height: 210px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            animation: floatCake 4s ease-in-out infinite alternate;
+            padding-top: 20px;
+        }
+
+        @keyframes floatCake {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-12px); }
+        }
+
+        .candles {
+            position: relative;
+            display: flex;
+            gap: 22px;
+            z-index: 5;
+            margin-bottom: -2px;
+        }
+
+        .candle {
+            position: relative;
+            width: 10px;
+            height: 38px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 5px, var(--accent-gold) 5px, var(--accent-gold) 10px);
+            border-radius: 3px 3px 0 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .flame {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 18px;
+            background: radial-gradient(ellipse at bottom, #ffee55 0%, #ff6600 60%, transparent 100%);
+            border-radius: 50% 50% 20% 20%;
+            filter: drop-shadow(0 0 8px #ff9900);
+            animation: flicker 1.2s infinite alternate ease-in-out;
+        }
+
+        .light-glow {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, rgba(255, 230, 100, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 0.9; }
+            100% { transform: translateX(-50%) scale(1.15) rotate(2deg); opacity: 1; }
+        }
+
+        .layer {
+            position: relative;
+            border-radius: 10px 10px 6px 6px;
+            box-shadow: inset 0 -4px 8px rgba(0,0,0,0.25), 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .layer-top {
+            width: 110px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            z-index: 4;
+        }
+
+        .layer-middle {
+            width: 155px;
+            height: 46px;
+            background: linear-gradient(135deg, #ff8dae, #ff4b8b);
+            margin-top: -2px;
+            z-index: 3;
+        }
+
+        .layer-bottom {
+            width: 200px;
+            height: 52px;
+            background: linear-gradient(135deg, #ff69b4, #db7093);
+            margin-top: -2px;
+            z-index: 2;
+        }
+
+        .frosting-drips {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 10px;
+            background: #ffffff;
+            border-radius: 10px 10px 6px 6px;
+            opacity: 0.95;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .plate {
+            position: absolute;
+            bottom: 0px;
+            width: 250px;
+            height: 18px;
+            background: linear-gradient(90deg, #e0e0e0, #ffffff, #b0b0b0);
+            border-radius: 50%;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.8);
+            z-index: 1;
+        }
+
+        /* Message Card Structure */
+        .message-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 30px 25px;
+            text-align: center;
+            width: 100%;
+            max-width: 520px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+
+        .script-title {
+            font-family: var(--font-script);
+            font-size: clamp(2.6rem, 6vw, 4.2rem);
+            color: var(--secondary-pink);
+            text-shadow: 0 0 15px rgba(255, 75, 139, 0.5);
+            line-height: 1.1;
+            margin-bottom: 5px;
+        }
+
+        .recipient-name {
+            font-family: var(--font-heading);
+            font-size: clamp(1.2rem, 3.5vw, 2rem);
+            color: var(--accent-gold);
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .body-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            min-height: 65px;
+            font-weight: 300;
+        }
+
+        .card-divider {
+            margin: 15px 0 10px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .sender-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .sender-tag {
+            font-family: var(--font-script);
+            font-size: 1.6rem;
+            color: var(--secondary-pink);
+        }
+
+        /* GIF Thumbnail Styles */
+        .gif-thumb {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid var(--secondary-pink);
+            box-shadow: 0 0 10px rgba(255, 75, 139, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .gif-thumb:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 15px rgba(255, 75, 139, 0.8);
+        }
+
+        /* GIF Popup Modal (Lightbox) */
+        .gif-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .gif-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .gif-modal-content {
+            position: relative;
+            max-width: 85vw;
+            max-height: 80vh;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 0 35px rgba(255, 75, 139, 0.6);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+
+        .gif-modal.active .gif-modal-content {
+            transform: scale(1);
+        }
+
+        .gif-modal-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            color: #ffffff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.5);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 75, 139, 0.8);
+        }
+
+        @media (max-width: 600px) {
+            .scene {
+                padding: 10px;
+            }
+            .interactive-stage {
+                width: 300px;
+                height: 210px;
+            }
+            .bow-container {
+                width: 100px;
+                height: 160px;
+            }
+            .arrow-element {
+                width: 105px;
+            }
+            .heart-target {
+                width: 95px;
+                height: 95px;
+            }
+            .cake-3d {
+                transform: scale(0.8);
+                margin-top: -15px;
+                margin-bottom: -15px;
+            }
+            .message-card {
+                padding: 22px 18px;
+            }
+            .drag-hint {
+                margin-top: 20px;
+                font-size: 0.85rem;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <audio id="bgMusic">
-        <source src="https://www.image2url.com/r2/default/audio/1779698343547-c1b15876-87d4-442d-88ad-a4f4cdf99bcc.mp3" type="audio/mpeg">
-    </audio>
+    <!-- Background Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
 
-    <div id="heartsContainer"></div>
+    <!-- Background Ambient Glows -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
 
-    <div class="card-container" id="mainCard">
-        <div class="step-indicator" id="stepText">Step 1 of 5</div>
-        <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
-        <h2 id="questionText">ချစ်နေသေးလား ?</h2>
-        <div class="gif-container"><img id="statusGif" src="https://media1.tenor.com/m/JEBHQ33YWfAAAAAC/goat.gif"></div>
-        <div class="btn-group" id="btnGroup">
-            <button id="yesBtn" class="primary-btn" onclick="handleInteraction(true)">အင်းးး💜</button>
-            <button id="noBtn" class="secondary-btn" onclick="handleInteraction(false)">ဟင့်အင်း 💔</button>
+    <!-- Music Toggle Button -->
+    <button id="musicToggle" class="music-btn" aria-label="Toggle Music">
+        <i class="fas fa-music"></i>
+    </button>
+    <audio id="bgMusic" loop src="https://www.image2url.com/r2/default/audio/1787495373201-df2f60dc-9f05-4f83-9273-6ff68a797dcb.mp3"></audio>
+
+    <!-- GIF Enlarged Popup Modal -->
+    <div class="gif-modal" id="gifModal">
+        <div class="gif-modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <img id="modalImg" src="" alt="Enlarged GIF">
         </div>
     </div>
 
-    <div class="card-container" id="successScreen" style="display: none;">
-        <div id="captureArea">
-            <h3>💖 Our Love Agreement</h3>
-            <div id="summaryList"></div>
-        </div>
-        <button class="primary-btn" style="width:100%; margin-top:20px;" onclick="saveToPNG()">ဒီစာမျက်နှာကို PNG သိမ်းမယ် 📸</button>
-    </div>
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- SCENE 1: ARCHERY INTERACTION -->
+        <section id="sceneIntro" class="scene active">
+            <div class="intro-content">
+                <p class="subtitle">A special magic just for you...</p>
+                <h1 class="intro-heading">Pull Back the Arrow & Release</h1>
+                
+                <div class="interactive-stage" id="targetStage">
+                    <!-- Bow Assembly -->
+                    <div class="bow-container" id="bowContainer">
+                        <svg class="bow-svg" id="bowSvg" viewBox="0 0 160 200">
+                            <!-- Bow Limb (Flexing Tips) -->
+                            <path id="bowLimb" d="M 35 10 Q 85 100 35 190" fill="none" stroke="#d4af37" stroke-width="4.5" stroke-linecap="round"/>
+                            <!-- Bow Grip Handle -->
+                            <line x1="61" y1="92" x2="61" y2="108" stroke="#8b4513" stroke-width="6.5" stroke-linecap="round"/>
+                            <!-- Fine Taut Bowstring -->
+                            <path id="bowString" d="M 35 10 L 35 100 L 35 190" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+
+                        <!-- Draggable Realistic Arrow -->
+                        <div class="arrow-element" id="arrow">
+                            <svg viewBox="0 0 130 24">
+                                <!-- Arrow Shaft -->
+                                <line x1="5" y1="12" x2="118" y2="12" stroke="#ffd700" stroke-width="3" />
+                                <!-- Arrowhead (Front) -->
+                                <polygon points="115,4 130,12 115,20" fill="#ffd700" />
+                                
+                                <!-- Top Feather Fin -->
+                                <path d="M 26 10 L 20 3 L 5 3 L 14 10 Z" fill="#ff4b8b" stroke="#ffd700" stroke-width="0.8"/>
+                                <!-- Bottom Feather Fin -->
+                                <path d="M 26 14 L 20 21 L 5 21 L 14 14 Z" fill="#ff4b8b" stroke="#ffd700" stroke-width="0.8"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Heart Target -->
+                    <div class="heart-target" id="heartTarget">
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring delay"></div>
+                        <svg class="heart-svg" viewBox="0 0 100 100">
+                            <path d="M 50,88 C 50,88 5,58 5,32 C 5,16 18,5 33,5 C 42,5 48,10 50,14 C 52,10 58,5 67,5 C 82,5 95,16 95,32 C 95,58 50,88 50,88 Z" fill="url(#heartGrad)" />
+                            <defs>
+                                <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ff4b8b" />
+                                    <stop offset="100%" stop-color="#800020" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+
+                <p class="drag-hint" id="hintText"><i class="fas fa-hand-pointer"></i> Pull the arrow back and let go!</p>
+            </div>
+        </section>
+
+        <!-- SCENE 2: CAKE & MESSAGE CARD -->
+        <section id="sceneCake" class="scene">
+            <div class="cake-container">
+                <!-- 3D Layered Birthday Cake -->
+                <div class="cake-3d" id="cake">
+                    <div class="candles">
+                        <div class="candle"><div class="flame"></div><div class="light-glow"></div></div>
+                        <div class="candle"><div class="flame"></div><div class="light-glow"></div></div>
+                        <div class="candle"><div class="flame"></div><div class="light-glow"></div></div>
+                    </div>
+                    <div class="layer layer-top"><div class="frosting-drips"></div></div>
+                    <div class="layer layer-middle"><div class="frosting-drips"></div></div>
+                    <div class="layer layer-bottom"><div class="frosting-drips"></div></div>
+                    <div class="plate"></div>
+                </div>
+
+                <!-- Romantic Birthday Card -->
+                <div class="message-card">
+                    <h2 class="script-title" id="displayTitle">Happy birthday,❤️✨</h2>
+                    <h3 class="recipient-name" id="displayName">Your Name</h3>
+                    <p class="body-text" id="displayMessage"></p>
+                    <div class="card-divider">✨ 💖 ✨</div>
+                    
+                    <!-- Sender Name + Clickable Mini GIF -->
+                    <div class="sender-container">
+                        <p class="sender-tag" id="displaySender"></p>
+                        <!-- GIF Thumbnail -->
+                        <img src="https://i.ibb.co/xcgZh4b/photo-2026-11-30-22-53-40.jpg" alt="https://i.ibb.co/xcgZh4b/photo-2026-11-30-22-53-40.jpg" class="gif-thumb" id="gifTrigger">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
 
     <script>
-        const audio = document.getElementById("bgMusic");
-        const steps = [
-            { question: "ချစ်နေသေးလား ?", yes: "အင်းးး💜", no: "ဟင့်အင်း 💔", gif: "https://media1.tenor.com/m/JEBHQ33YWfAAAAAC/goat.gif", type: "shrink" },
-            { question: "အရင်လို ပြန်ဖြစ်နိုင်အုံးမလား?", yes: "Yes", no: "No", gif: "https://media1.tenor.com/m/TtuWYyYO1XkAAAAC/monkey-look-the-other-way.gif", type: "run" },
-            { question: "ကိုယ်တို့ပြန်တွဲကြမလား ?", yes: "ဟုတ်ကဲ့", no: "မဖြစ်နိုင်ပါဘူး", gif: "https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3dnMwNHAzOXJ1dnA3cjgzN21hbGc3Mzd3MHFtMnFoYTlhd3pvajhsbCZlcD12MV9naWZzX3RyZW5kaW5nJmN0PWc/A0Zt7yuDULiy4ofmVD/giphy.gif", type: "fade" },
-            { question: "ကိုယ့်အပြစ်တွေကို ခွင့်လွှတ်ပေးမလား ?", yes: "ခွင့်လွှတ်မှာပေါ့", no: "စဉ်းစားအုံးမယ်", gif: "https://media1.tenor.com/m/LDMABGPp3OIAAAAd/nugget-kun-nugget-hamster.gif", type: "fullscreen" },
-            { question: "ဒါဆို လာတောင်းလိုက်တော့ ..", yes: "လာပြီ လာပြီ", no: "ရာရာ စစ", gif: "https://media1.tenor.com/m/lfDATg4Bhc0AAAAC/happy-cat.gif", type: "magnet" }
-        ];
+        /* ==========================================
+           1. PERSONALIZATION VARIABLES
+           ========================================== */
+        const birthdayName = "My dearest near mhr Roshani";
+        const birthdayMessage = "️Happy birthday to the person whose one message can light up my whole day and who means the world to me. 😭🫶 Thanks for being in my life, Roshani 🥹. And remember, you're amazing ✨️. You're the light that can light up the whole world. ✨️☀️ Roshani bal twt mha ta yout htare ma hok vu nww, ta kuku so amyll Shiv ko lr pyww loh ya dal nww. Shiv amyll Roshani atwatt shi pae nyy mhr nww 🥹🫶. And I love you 😭😭😭. I love you a lot Roshani🫶.  Roshani thi lr... Shiv Roshani ko twae poh daily eainn shawtt lrr tone bal. Daily lrr tal but Roshani ko ma twae tine aynnnn sad fikk ya dr😭😭😭. Roshani nae twea ya tat yatt so tgl ko aynnn pyww tr 😭🫶. Lone wa ko happy twrr tr Roshani nae twea tine . Shiv Roshani ko aynnnnn miss tal 😭. Bal twt kya mha kan pr ma lae ma thi vuu ✨️🥹. I miss you a lot 😞😭  I love you a lot✨️❤️. I miss you. I wish we can be together forever. I love you. I love you.....Roshani✨️❤️Wishing you an unforgettable day filled with endless laughter, warmth, and magical moments. May all your dreams light up like stars tonight!";
+        const senderName = "With all my love ❤️";
 
-        let currentStep = 0, yesScale = 1, noScale = 1, userAnswers = [];
+        /* ==========================================
+           2. PARTICLE SYSTEM
+           ========================================== */
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
 
-        // ခလုပ်နှိပ်တိုင်း သီချင်းဖွင့်မယ့် Function
-        function handleInteraction(isYes) {
-            if (audio.paused) {
-                audio.play().catch(e => console.log("User interaction required"));
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = height + Math.random() * 100;
+                this.size = Math.random() * 12 + 6;
+                this.speedY = Math.random() * 1.2 + 0.4;
+                this.speedX = Math.sin(Math.random() * Math.PI) * 0.8;
+                this.opacity = Math.random() * 0.6 + 0.2;
+                this.type = Math.random() > 0.4 ? 'heart' : 'circle';
+                this.color = Math.random() > 0.3 ? '#ff4b8b' : '#ffd700';
+                this.rotation = Math.random() * 360;
+                this.rotSpeed = (Math.random() - 0.5) * 1.5;
             }
-            nextStep(isYes);
-        }
-
-        function nextStep(isYes) {
-            const yesBtn = document.getElementById('yesBtn');
-            const noBtn = document.getElementById('noBtn');
-            
-            yesBtn.classList.remove('fullscreen-active');
-            userAnswers.push({ q: steps[currentStep].question, a: isYes ? steps[currentStep].yes : steps[currentStep].no });
-            currentStep++;
-            if (currentStep < steps.length) updateCard();
-            else showResult();
-        }
-
-        function handleNoClick() {
-            const step = steps[currentStep];
-            const yesBtn = document.getElementById('yesBtn');
-            const noBtn = document.getElementById('noBtn');
-
-            if (step.type === "shrink") { yesScale += 0.3; yesBtn.style.transform = `scale(${yesScale})`; noScale -= 0.2; noBtn.style.transform = `scale(${noScale})`; }
-            else if (step.type === "fade") noBtn.style.opacity = '0';
-            else if (step.type === "fullscreen") yesBtn.classList.add('fullscreen-active');
-            else if (step.type === "magnet") { 
-                noBtn.style.opacity = '0';
-                yesBtn.style.transform = 'scale(1.5)';
-                setTimeout(() => nextStep(true), 300);
+            update() {
+                this.y -= this.speedY;
+                this.x += Math.sin(this.y * 0.01) * 0.5 + this.speedX;
+                this.rotation += this.rotSpeed;
+                if (this.y < -30) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                if (this.type === 'heart') {
+                    ctx.beginPath();
+                    const topCurveHeight = this.size * 0.3;
+                    ctx.moveTo(0, topCurveHeight);
+                    ctx.bezierCurveTo(0, 0, -this.size / 2, 0, -this.size / 2, topCurveHeight);
+                    ctx.bezierCurveTo(-this.size / 2, (this.size + topCurveHeight) / 2, 0, this.size, 0, this.size);
+                    ctx.bezierCurveTo(0, this.size, this.size / 2, (this.size + topCurveHeight) / 2, this.size / 2, topCurveHeight);
+                    ctx.bezierCurveTo(this.size / 2, 0, 0, 0, 0, topCurveHeight);
+                    ctx.closePath();
+                    ctx.fill();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size / 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
             }
         }
 
-        // No ခလုပ်ကို တိုက်ရိုက်ခေါ်သုံးဖို့ ပြင်ထားတာ
-        document.getElementById('noBtn').onclick = () => {
-            if (audio.paused) audio.play();
-            handleNoClick();
-        };
+        for (let i = 0; i < 45; i++) particles.push(new Particle());
 
-        function updateCard() {
-            const s = steps[currentStep];
-            document.getElementById('questionText').innerText = s.question;
-            document.getElementById('yesBtn').innerText = s.yes; 
-            document.getElementById('noBtn').innerText = s.no;
-            document.getElementById('statusGif').src = s.gif;
-            document.getElementById('progressBar').style.width = ((currentStep + 1) / steps.length) * 100 + "%";
-            document.getElementById('stepText').innerText = `Step ${currentStep + 1} of 5`;
-            
-            document.getElementById('yesBtn').style.transform = "scale(1)"; 
-            document.getElementById('noBtn').style.transform = "scale(1)"; 
-            document.getElementById('noBtn').style.opacity = "1"; 
-            document.getElementById('noBtn').style.position = 'static';
-            
-            if (s.type === "run") {
-                document.getElementById('noBtn').onmouseover = () => {
-                    document.getElementById('noBtn').style.position = 'absolute';
-                    document.getElementById('noBtn').style.left = (Math.random() * 250) + 'px';
-                    document.getElementById('noBtn').style.top = (Math.random() * 80) + 'px';
-                };
-            } else { document.getElementById('noBtn').onmouseover = null; }
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach((p) => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        function createImpactBurst(x, y) {
+            for (let i = 0; i < 35; i++) {
+                const p = new Particle();
+                p.x = x; p.y = y;
+                p.speedY = (Math.random() - 0.5) * 9;
+                p.speedX = (Math.random() - 0.5) * 9;
+                p.opacity = 1;
+                p.size = Math.random() * 14 + 5;
+                particles.push(p);
+                setTimeout(() => {
+                    const index = particles.indexOf(p);
+                    if (index > -1) particles.splice(index, 1);
+                }, 1500);
+            }
         }
 
-        function showResult() {
-            document.getElementById('mainCard').style.display = 'none';
-            document.getElementById('successScreen').style.display = 'block';
-            document.getElementById('summaryList').innerHTML = userAnswers.map((item, i) => `<div class="result-item">${i+1}. ${item.q} <b style="float:right; color:#6c5ce7;">${item.a}</b></div>`).join('');
+        /* ==========================================
+           3. REALISTIC FLEXING BOW & STRING MECHANICS
+           ========================================== */
+        const arrow = document.getElementById('arrow');
+        const bowContainer = document.getElementById('bowContainer');
+        const bowString = document.getElementById('bowString');
+        const bowLimb = document.getElementById('bowLimb');
+        const sceneIntro = document.getElementById('sceneIntro');
+        const sceneCake = document.getElementById('sceneCake');
+
+        let isDragging = false;
+        let startX = 0;
+        let pullDistance = 0;
+        let isArrowFired = false;
+        const maxPull = 85;
+
+        function getClientX(e) {
+            return e.touches && e.touches.length > 0 ? e.touches[0].clientX : e.clientX;
         }
 
-        function saveToPNG() {
-            html2canvas(document.getElementById('captureArea')).then(canvas => {
-                let link = document.createElement('a');
-                link.download = 'Our_Love_Agreement.png';
-                link.href = canvas.toDataURL();
-                link.click();
-            });
+        function onStart(e) {
+            if (isArrowFired) return;
+            isDragging = true;
+            startX = getClientX(e);
+            arrow.style.transition = 'none';
+            bowString.style.transition = 'none';
+            bowLimb.style.transition = 'none';
         }
 
-        setInterval(() => {
-            let h = document.createElement('div');
-            h.className = 'bg-heart';
-            h.innerHTML = '❤️';
-            h.style.left = Math.random() * 100 + 'vw';
-            document.getElementById('heartsContainer').appendChild(h);
-            setTimeout(() => h.remove(), 6000);
-        }, 800);
+        function onMove(e) {
+            if (!isDragging || isArrowFired) return;
+            const currentX = getClientX(e);
+            const deltaX = startX - currentX;
+
+            if (deltaX > 0) {
+                pullDistance = Math.min(deltaX, maxPull);
+                arrow.style.transform = `translate(${-pullDistance}px, -50%)`;
+                
+                const containerWidth = bowContainer.clientWidth || 130;
+                const svgPullDistance = pullDistance * (160 / containerWidth);
+
+                const flexX = svgPullDistance * 0.15;
+                const flexY = svgPullDistance * 0.08;
+
+                const topTipX = 35 - flexX;
+                const topTipY = 10 + flexY;
+                const botTipX = 35 - flexX;
+                const botTipY = 190 - flexY;
+                const pullX = 35 - svgPullDistance;
+                const controlX = 85 - (flexX * 0.5);
+
+                bowString.setAttribute('d', `M ${topTipX} ${topTipY} L ${pullX} 100 L ${botTipX} ${botTipY}`);
+                bowLimb.setAttribute('d', `M ${topTipX} ${topTipY} Q ${controlX} 100 ${botTipX} ${botTipY}`);
+            }
+        }
+
+        function onEnd() {
+            if (!isDragging || isArrowFired) return;
+            isDragging = false;
+
+            if (pullDistance > 25) {
+                fireArrow();
+            } else {
+                arrow.style.transition = 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                arrow.style.transform = 'translate(0px, -50%)';
+                
+                bowString.style.transition = 'd 0.3s ease';
+                bowString.setAttribute('d', 'M 35 10 L 35 100 L 35 190');
+
+                bowLimb.style.transition = 'd 0.3s ease';
+                bowLimb.setAttribute('d', 'M 35 10 Q 85 100 35 190');
+
+                pullDistance = 0;
+            }
+        }
+
+        arrow.addEventListener('mousedown', onStart);
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onEnd);
+
+        arrow.addEventListener('touchstart', onStart, {passive: true});
+        window.addEventListener('touchmove', onMove, {passive: true});
+        window.addEventListener('touchend', onEnd);
+
+        function fireArrow() {
+            isArrowFired = true;
+
+            bowString.style.transition = 'd 0.08s ease-out';
+            bowString.setAttribute('d', 'M 35 10 L 35 100 L 35 190');
+
+            bowLimb.style.transition = 'd 0.1s ease-out';
+            bowLimb.setAttribute('d', 'M 35 10 Q 85 100 35 190');
+
+            arrow.style.transition = 'transform 0.3s cubic-bezier(0.1, 0.9, 0.2, 1)';
+            arrow.style.transform = 'translate(220px, -50%)';
+
+            setTimeout(() => {
+                const rect = arrow.getBoundingClientRect();
+                createImpactBurst(rect.right, rect.top + 10);
+
+                document.body.style.transform = 'translate(3px, -3px)';
+                setTimeout(() => document.body.style.transform = 'none', 100);
+
+                setTimeout(() => {
+                    sceneIntro.classList.remove('active');
+                    sceneCake.classList.add('active');
+                    startTypingEffect();
+                }, 600);
+            }, 300);
+        }
+
+        function startTypingEffect() {
+            document.getElementById('displayName').textContent = birthdayName;
+            document.getElementById('displaySender').textContent = senderName;
+
+            const messageElement = document.getElementById('displayMessage');
+            messageElement.textContent = '';
+            let charIndex = 0;
+
+            function typeChar() {
+                if (charIndex < birthdayMessage.length) {
+                    messageElement.textContent += birthdayMessage.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeChar, 35);
+                }
+            }
+            setTimeout(typeChar, 800);
+        }
+
+        /* ==========================================
+           5. GIF MODAL (LIGHTBOX) LOGIC
+           ========================================== */
+        const gifTrigger = document.getElementById('gifTrigger');
+        const gifModal = document.getElementById('gifModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalClose = document.getElementById('modalClose');
+
+        gifTrigger.addEventListener('click', () => {
+            modalImg.src = gifTrigger.src;
+            gifModal.classList.add('active');
+        });
+
+        modalClose.addEventListener('click', () => {
+            gifModal.classList.remove('active');
+        });
+
+        gifModal.addEventListener('click', (e) => {
+            if (e.target === gifModal) {
+                gifModal.classList.remove('active');
+            }
+        });
+
+        const musicToggle = document.getElementById('musicToggle');
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicToggle.classList.remove('playing');
+                musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+            } else {
+                bgMusic.play().then(() => {
+                    musicToggle.classList.add('playing');
+                    musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+                }).catch((err) => {
+                    console.log("Audio playback blocked:", err);
+                });
+            }
+            isPlaying = !isPlaying;
+        });
     </script>
 </body>
 </html>
